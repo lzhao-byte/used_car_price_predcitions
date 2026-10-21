@@ -7,16 +7,17 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned so the OS changes only on purpose (ubuntu-latest moves to 26.04 during Oct-Nov 2026).
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
